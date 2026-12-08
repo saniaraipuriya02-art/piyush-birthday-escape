@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Piyush Birthday Files</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:#fff1f5;
+ font-family:Georgia,serif;text-align:center;
+ background:radial-gradient(ellipse at top,#38204d,#130d20 65%,#090711);
+ padding:25px 16px;overflow-x:hidden
+}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.65;
+ background-image:radial-gradient(white 1px,transparent 1px);
+ background-size:45px 45px}
+main{position:relative;max-width:520px;margin:35px auto;
+ background:#21172cdd;border:1px solid #a77b9e;
+ border-radius:22px;padding:28px 22px;box-shadow:0 0 35px #bd75a833}
+h1{color:#f6c7df;font-size:30px}
+h2{color:#f2c4dc}
+p{line-height:1.7;color:#e7d8e6}
+.small{font-size:13px;color:#c7a9c5}
+input{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #b98bab;background:#130e1c;
+ color:white;font-size:17px;text-align:center;margin:12px 0
+}
+button{
+ border:0;border-radius:12px;padding:13px 20px;
+ background:linear-gradient(120deg,#d78db8,#f2c6d9);
+ color:#29172b;font-size:16px;font-weight:bold;
+ cursor:pointer;margin:7px
+}
+button:hover{transform:scale(1.03)}
+.hidden{display:none}
+#message{min-height:25px;color:#ffd0e8}
+.progress{height:7px;background:#49344f;border-radius:10px;margin:20px 0}
+#bar{height:7px;width:0;background:#efafd0;border-radius:10px;transition:.4s}
+.starchoices{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:20px 0}
+.star{font-size:30px;background:#392747;color:#ffe2a6;padding:12px 3px}
+#celebration{font-size:40px;animation:glow 1.5s infinite alternate}
+@keyframes glow{to{text-shadow:0 0 25px #ffb5dc}}
+footer{color:#bca4bd;font-size:12px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main>
+<div class="small">A TOP SECRET BIRTHDAY MISSION</div>
+<h1>THE PIYUSH FILES ✦</h1>
+<p>Four levels. Four little memories.<br>One very special birthday surprise.</p>
+
+<div class="progress"><div id="bar"></div></div>
+<div id="level">LEVEL 1 OF 4</div>
+
+<section id="one">
+<h2>🌙 The Night Sky Riddle</h2>
+<p>I appear in the night, but I am not a star.<br>
+I change my shape, yet I never go far.<br>
+What am I?</p>
+<input id="a1" placeholder="Your answer...">
+<button onclick="check(1)">Unlock Level 2</button>
+</section>
+
+<section id="two" class="hidden">
+<h2>🔐 The Memory Lock</h2>
+<p>Some dates are just dates.<br>Some become beautiful memories.<br>
+When was our first kiss?</p>
+<input id="a2" placeholder="DD Month">
+<button onclick="check(2)">Unlock Level 3</button>
+</section>
+
+<section id="three" class="hidden">
+<h2>⭐ Find the Lucky Star</h2>
+<p>Ten stars are waiting.<br>Choose the one hiding your next clue!</p>
+<div class="starchoices" id="stars"></div>
+</section>
+
+<section id="four" class="hidden">
+<h2>🎁 The Final Birthday Code</h2>
+<p>Put together the day and month of your birthday.<br>
+Four digits. No spaces.</p>
+<input id="a4" placeholder="DDMM">
+<button onclick="check(4)">Reveal My Surprise</button>
+</section>
+
+<section id="finish" class="hidden">
+<div id="celebration">🎉 ✨ 🎂 ✨</div>
+<h1>HAPPY BIRTHDAY, PIYUSH!</h1>
+<p>And finally, you've unlocked the most important file...</p>
+<h2>THE REASON BEHIND THIS WEBSITE 💗</h2>
+<p>
+Because some people make ordinary days feel special.<br>
+Because little memories become the biggest treasures.<br>
+And because today deserves to be all about you.
+</p>
+<p>
+I hope your new year brings you endless happiness,
+success, laughter and everything your heart wishes for.
+Keep being the wonderful person you are.
+</p>
+<h2>With lots of love,<br>your favourite person 💌</h2>
+<p class="small">MISSION COMPLETED • 13 DECEMBER 2026</p>
+</section>
+
+<p id="message"></p>
+<footer>CLASSIFIED • MADE WITH LOVE • 13.12.2026</footer>
+</main>
+
+<script>
+let current=1;
+function update(){
+ document.getElementById("bar").style.width=(current-1)*25+"%";
+ document.getElementById("level").textContent=
+ current<=4?"LEVEL "+current+" OF 4":"MISSION COMPLETED";
+}
+function check(n){
+ let value=document.getElementById("a"+n).value.trim().toLowerCase();
+ let correct=false;
+ if(n===1) correct=value==="moon";
+ if(n===2) correct=["30 november","30th november","30/11","30-11","30 november 2026"].includes(value);
+ if(n===4) correct=["1312","13122026"].includes(value);
+ if(correct){
+  document.getElementById(["one","two","three","four"][n-1]).classList.add("hidden");
+  current=n+1;
+  if(n===4){
+   document.getElementById("finish").classList.remove("hidden");
+   document.getElementById("message").textContent="You did it! ❤️";
+   document.getElementById("bar").style.width="100%";
+  }else{
+   document.getElementById(["one","two","three","four"][n]).classList.remove("hidden");
+   document.getElementById("message").textContent="Correct! A new clue awaits ✨";
+   update();
+  }
+ }else{
+  document.getElementById("message").textContent="Not quite! Try again 💫";
+ }
+}
+const stars=document.getElementById("stars");
+for(let i=1;i<=10;i++){
+ let b=document.createElement("button");
+ b.className="star";b.textContent="✦";
+ b.onclick=()=>{
+  if(i===6){
+   document.getElementById("three").classList.add("hidden");
+   document.getElementById("four").classList.remove("hidden");
+   current=4;update();
+   document.getElementById("message").textContent="You found the lucky star! ⭐";
+  }else{
+   document.getElementById("message").textContent="Not this one! Keep searching ⭐";
+  }
+ };
+ stars.appendChild(b);
+}
+update();
+</script>
+</body>
+</html>
